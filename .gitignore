@@ -1,0 +1,11 @@
+.env
+server/.venv/
+server/__pycache__/
+server/*.db
+.pytest_cache/
+app/.dart_tool/
+app/build/
+app/.packages
+app/pubspec.lock
+.idea/
+.vscode/
