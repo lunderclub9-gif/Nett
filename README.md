@@ -1,23 +1,46 @@
 # NETT
 
-NETT est l’outil interne de planification, documents, stock et chantiers pour une entreprise de sols résine/époxy. L’interface cible Android et Windows, exclusivement en français, avec une architecture offline-first.
+NETT est l’outil interne de planification, documents, stock et chantiers pour une entreprise de sols résine/époxy. Cette tranche porte uniquement sur le cœur : rappels hors ligne, SQLite/Drift, notifications locales Android et synchronisation.
 
-## État de cette livraison
+## État de cette tranche
 
-Cette première implémentation fournit :
+### Vérifié
 
-- une base Flutter fr-DZ/LTR avec identité Graphite, Concrete et Safety Orange, navigation mobile à cinq entrées et tableau de bord ;
-- une API FastAPI avec enregistrement de données, push/pull de synchronisation par curseur, opérations idempotentes, conflits conservés, échéances à identifiant stable, mouvements et réservations de stock ;
-- des tests automatisables pour l’idempotence de synchronisation, le stock, les réservations et les alertes ;
-- Docker Compose pour PostgreSQL et le service API ;
-- une documentation honnête des éléments nécessitant un poste Android/Windows réel.
+- Flutter 3.50.3 : `flutter pub get`, `flutter analyze` et `flutter test` réussissent.
+- Drift/SQLite contient véhicules, rappels, paramètres, outbox et conflits; l’interface lit les rappels depuis SQLite.
+- Création et édition d’un rappel ainsi que l’opération outbox sont atomiques dans une transaction.
+- L’interface affiche le dernier sync et le nombre d’opérations en attente.
+- Le client possède push/pull, UUID, curseur serveur et suppression idempotente de l’outbox après succès.
+- Android utilise `flutter_local_notifications`, demande les permissions nécessaires, planifie en mode inexact de secours et déclare les receivers de reboot.
 
-## Structure
+### Implémenté mais non vérifié
 
-- `app/` : client Flutter Android/Windows ;
-- `server/` : API FastAPI et tests ;
-- `docker-compose.yml` : PostgreSQL + API ;
-- `docs/TESTS.md` : matrice des tests T01 à T14.
+Les notifications Android après fermeture, le reboot Android, la sync entre deux appareils et le choix utilisateur d’un conflit nécessitent des appareils/environnements réels. Aucun de ces scénarios n’est présenté comme passé.
+
+### Bloqué / non implémenté
+
+- `flutter build apk --debug` n’a pas produit d’APK : Android SDK absent.
+- `flutter build windows` n’a pas produit de MSIX : la commande exige Windows; de plus la version résolue de `flutter_local_notifications` ne fournit pas de backend Windows. L’intégration native `ScheduledToastNotification` avec identité MSIX reste à faire sur un poste Windows.
+- Aucun écran inventaire, contrat ou chantier n’a été ajouté dans cette itération.
+
+Les détails et sorties exactes sont dans [docs/SLICE_EVIDENCE.md](docs/SLICE_EVIDENCE.md) et la matrice globale dans [docs/TESTS.md](docs/TESTS.md).
+
+## Commandes exactes
+
+```bash
+cd app
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --debug
+flutter build windows
+```
+
+Pour régénérer Drift :
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
 
 ## Serveur local
 
@@ -29,39 +52,8 @@ pip install -r requirements.txt
 uvicorn app:app --reload --port 8000
 ```
 
-Sans Docker, le serveur utilise SQLite dans `server/nett.db` pour les tests locaux. En production, il doit utiliser PostgreSQL via le paramètre `DATABASE_URL`, HTTPS et un stockage privé pour les pièces jointes; cette connexion PostgreSQL et la migration complète restent à finaliser avant production.
+Le client Android utilise par défaut `http://10.0.2.2:8000`; pour un autre serveur, utiliser `--dart-define=NETT_API_URL=https://...`. Le serveur conserve SQLite pour les tests locaux et doit être configuré avec PostgreSQL/HTTPS en production.
 
-Avec Docker :
+## Vérification du bouton de notification
 
-```bash
-docker compose up --build
-```
-
-Ne pas utiliser le mot de passe de l’exemple en production. Copier `.env.example` vers `.env` et fournir des secrets hors dépôt.
-
-## Client Flutter
-
-Sur une machine avec Flutter 3.x :
-
-```bash
-cd app
-flutter pub get
-flutter analyze
-flutter test
-flutter run -d windows
-flutter build apk --release
-flutter build windows --release
-```
-
-La base Drift, l’outbox transactionnelle, le stockage sécurisé des identifiants, l’intégration AlarmManager/WorkManager et le packaging MSIX doivent être branchés avant la livraison de production. Le SDK Flutter n’est pas installé dans l’environnement où cette base a été générée, donc APK, MSIX et tests de notifications ne sont pas prétendus réussis.
-
-## Sauvegarde et appairage
-
-La synchronisation n’est pas une sauvegarde. La version de production doit proposer un export chiffré/restaurable incluant données, documents et photos, avec la date de dernière sauvegarde réussie. L’appairage doit utiliser un compte propriétaire, HTTPS et un jeton stocké dans le coffre sécurisé de l’appareil.
-
-## Limites connues
-
-- Le serveur est fonctionnel pour le socle API mais le branchement PostgreSQL réel et les migrations ne sont pas encore câblés dans cette base.
-- Le client Flutter présente le shell d’interface; les écrans détaillés, Drift, outbox et synchronisation restent à compléter.
-- Les notifications Android/Windows, la restauration après redémarrage, les photos/pièces jointes et le backup/restore réel nécessitent des environnements de test dédiés.
-- Aucun APK ou MSIX n’est livré depuis cet environnement sans Flutter et Windows installés.
+Sur Android, appuyer sur l’icône « Test notification », accepter les permissions si demandées, fermer l’application et attendre deux minutes. Le résultat exact dépend de l’autorisation d’alarmes; si l’alarme exacte n’est pas autorisée, NETT utilise le mode inexact et l’heure peut être décalée.

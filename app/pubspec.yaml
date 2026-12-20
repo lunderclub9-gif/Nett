@@ -1,5 +1,5 @@
 name: nett
-description: NETT — planification, documents, stock et chantiers.
+description: NETT — tranche verticale hors ligne, alertes et synchronisation.
 publish_to: none
 version: 1.0.0+1
 environment:
@@ -12,13 +12,15 @@ dependencies:
   sqlite3_flutter_libs: ^0.5.24
   path_provider: ^2.1.3
   path: ^1.9.0
-  connectivity_plus: ^6.0.3
+  http: ^1.2.1
+  timezone: ^0.9.4
   flutter_local_notifications: ^17.1.2
   uuid: ^4.4.0
   shared_preferences: ^2.2.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^6.0.0
   drift_dev: ^2.18.0
   build_runner: ^2.4.9
 flutter:
