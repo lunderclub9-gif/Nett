@@ -48,6 +48,7 @@ class _ReminderPageState extends State<ReminderPage> {
   String? lastSync;
   String status = 'Hors ligne possible';
   bool busy = false;
+  NotificationStatus? notificationStatus;
 
   @override
   void initState() {
@@ -55,6 +56,12 @@ class _ReminderPageState extends State<ReminderPage> {
     sync = SyncService(widget.database, Uri.parse(const String.fromEnvironment(
       'NETT_API_URL', defaultValue: 'http://10.0.2.2:8000')));
     _refreshState();
+    _refreshNotificationStatus();
+  }
+
+  Future<void> _refreshNotificationStatus() async {
+    final value = await widget.notifications.status();
+    if (mounted) setState(() => notificationStatus = value);
   }
 
   Future<void> _refreshState() async {
@@ -93,6 +100,7 @@ class _ReminderPageState extends State<ReminderPage> {
             await widget.notifications.cancelReminder(id);
             final saved = await (widget.database.select(widget.database.reminders)..where((r) => r.id.equals(id))).getSingle();
             await widget.notifications.scheduleReminder(saved);
+            await _refreshNotificationStatus();
             if (context.mounted) Navigator.pop(context, true);
           }, child: const Text('Enregistrer')),
         ],
@@ -137,6 +145,12 @@ class _ReminderPageState extends State<ReminderPage> {
         Text('Vos échéances', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800, color: graphite)),
         Text(status, style: const TextStyle(color: steel)),
         Card(child: ListTile(leading: const Icon(Icons.cloud_outlined), title: Text(lastSync == null ? 'Jamais synchronisé' : 'Dernière sync : $lastSync'), subtitle: Text('$pending opération(s) en attente dans la file locale'))),
+        if (notificationStatus != null) Card(child: ListTile(
+          leading: const Icon(Icons.notifications_active_outlined),
+          title: Text('Notifications : ${notificationStatus!.notificationsAllowed == false ? 'refusées' : 'autorisées ou à vérifier'}'),
+          subtitle: Text('Alarmes exactes : ${notificationStatus!.exactAlarmsAllowed == false ? 'non autorisées (mode inexact)' : 'autorisées ou à vérifier'}\n${notificationStatus!.batteryGuidance}\nAlertes planifiées dans cette session : ${notificationStatus!.scheduledAlerts}'),
+          isThreeLine: true,
+        )),
         if (snapshot.hasError) Text('Erreur SQLite : ${snapshot.error}') else ...reminders.where((r) => !r.deleted).map((r) => Card(child: ListTile(title: Text(r.title, style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text('${r.dueAt.day.toString().padLeft(2, '0')}/${r.dueAt.month.toString().padLeft(2, '0')}/${r.dueAt.year}${r.notes == null ? '' : '\n${r.notes}'}'), isThreeLine: r.notes != null, trailing: IconButton(icon: const Icon(Icons.edit_outlined), onPressed: () => _save(r)), onTap: () => _save(r)))),
         if (!snapshot.hasData || reminders.where((r) => !r.deleted).isEmpty) const Padding(padding: EdgeInsets.all(24), child: Center(child: Text('Aucune échéance locale'))),
       ]);

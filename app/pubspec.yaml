@@ -3,7 +3,7 @@ description: NETT — tranche verticale hors ligne, alertes et synchronisation.
 publish_to: none
 version: 1.0.0+1
 environment:
-  sdk: '>=3.3.0 <4.0.0'
+  sdk: '>=3.10.0 <4.0.0'
 dependencies:
   flutter:
     sdk: flutter
@@ -13,8 +13,8 @@ dependencies:
   path_provider: ^2.1.3
   path: ^1.9.0
   http: ^1.2.1
-  timezone: ^0.9.4
-  flutter_local_notifications: ^17.1.2
+  timezone: ^0.11.0
+  flutter_local_notifications: ^23.2.0
   uuid: ^4.4.0
   shared_preferences: ^2.2.3
 dev_dependencies:
@@ -23,5 +23,19 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   drift_dev: ^2.18.0
   build_runner: ^2.4.9
+  msix: ^3.16.8
 flutter:
   uses-material-design: true
+
+msix_config:
+  display_name: NETT
+  publisher_display_name: Lunder Club
+  identity_name: lunderclub.nett
+  msix_version: 1.0.0.0
+  app_installer: false
+  capabilities: internetClient
+  protocol_activation: nett
+  execution_alias: nett
+  install_certificate: true
+  sign_msix: true
+  output_name: nett-windows

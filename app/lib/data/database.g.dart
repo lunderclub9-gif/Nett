@@ -11,81 +11,127 @@ class $VehiclesTable extends Vehicles with TableInfo<$VehiclesTable, Vehicle> {
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
-      'id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _registrationMeta =
-      const VerificationMeta('registration');
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _registrationMeta = const VerificationMeta(
+    'registration',
+  );
   @override
   late final GeneratedColumn<String> registration = GeneratedColumn<String>(
-      'registration', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+    'registration',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _modelMeta = const VerificationMeta('model');
   @override
   late final GeneratedColumn<String> model = GeneratedColumn<String>(
-      'model', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _odometerMeta =
-      const VerificationMeta('odometer');
+    'model',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _odometerMeta = const VerificationMeta(
+    'odometer',
+  );
   @override
   late final GeneratedColumn<int> odometer = GeneratedColumn<int>(
-      'odometer', aliasedName, true,
-      type: DriftSqlType.int, requiredDuringInsert: false);
-  static const VerificationMeta _inspectionDateMeta =
-      const VerificationMeta('inspectionDate');
+    'odometer',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _inspectionDateMeta = const VerificationMeta(
+    'inspectionDate',
+  );
   @override
   late final GeneratedColumn<DateTime> inspectionDate =
-      GeneratedColumn<DateTime>('inspection_date', aliasedName, true,
-          type: DriftSqlType.dateTime, requiredDuringInsert: false);
-  static const VerificationMeta _insuranceDateMeta =
-      const VerificationMeta('insuranceDate');
+      GeneratedColumn<DateTime>(
+        'inspection_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _insuranceDateMeta = const VerificationMeta(
+    'insuranceDate',
+  );
   @override
   late final GeneratedColumn<DateTime> insuranceDate =
-      GeneratedColumn<DateTime>('insurance_date', aliasedName, true,
-          type: DriftSqlType.dateTime, requiredDuringInsert: false);
-  static const VerificationMeta _updatedAtMeta =
-      const VerificationMeta('updatedAt');
+      GeneratedColumn<DateTime>(
+        'insurance_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
-      'updated_at', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _versionMeta =
-      const VerificationMeta('version');
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
   @override
   late final GeneratedColumn<int> version = GeneratedColumn<int>(
-      'version', aliasedName, false,
-      type: DriftSqlType.int,
-      requiredDuringInsert: false,
-      defaultValue: const Constant(1));
-  static const VerificationMeta _deletedMeta =
-      const VerificationMeta('deleted');
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
   @override
   late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
-      'deleted', aliasedName, false,
-      type: DriftSqlType.bool,
-      requiredDuringInsert: false,
-      defaultConstraints:
-          GeneratedColumn.constraintIsAlways('CHECK ("deleted" IN (0, 1))'),
-      defaultValue: const Constant(false));
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
-        id,
-        registration,
-        model,
-        odometer,
-        inspectionDate,
-        insuranceDate,
-        updatedAt,
-        version,
-        deleted
-      ];
+    id,
+    registration,
+    model,
+    odometer,
+    inspectionDate,
+    insuranceDate,
+    updatedAt,
+    version,
+    deleted,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'vehicles';
   @override
-  VerificationContext validateIntegrity(Insertable<Vehicle> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Vehicle> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -95,45 +141,64 @@ class $VehiclesTable extends Vehicles with TableInfo<$VehiclesTable, Vehicle> {
     }
     if (data.containsKey('registration')) {
       context.handle(
+        _registrationMeta,
+        registration.isAcceptableOrUnknown(
+          data['registration']!,
           _registrationMeta,
-          registration.isAcceptableOrUnknown(
-              data['registration']!, _registrationMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_registrationMeta);
     }
     if (data.containsKey('model')) {
       context.handle(
-          _modelMeta, model.isAcceptableOrUnknown(data['model']!, _modelMeta));
+        _modelMeta,
+        model.isAcceptableOrUnknown(data['model']!, _modelMeta),
+      );
     }
     if (data.containsKey('odometer')) {
-      context.handle(_odometerMeta,
-          odometer.isAcceptableOrUnknown(data['odometer']!, _odometerMeta));
+      context.handle(
+        _odometerMeta,
+        odometer.isAcceptableOrUnknown(data['odometer']!, _odometerMeta),
+      );
     }
     if (data.containsKey('inspection_date')) {
       context.handle(
+        _inspectionDateMeta,
+        inspectionDate.isAcceptableOrUnknown(
+          data['inspection_date']!,
           _inspectionDateMeta,
-          inspectionDate.isAcceptableOrUnknown(
-              data['inspection_date']!, _inspectionDateMeta));
+        ),
+      );
     }
     if (data.containsKey('insurance_date')) {
       context.handle(
+        _insuranceDateMeta,
+        insuranceDate.isAcceptableOrUnknown(
+          data['insurance_date']!,
           _insuranceDateMeta,
-          insuranceDate.isAcceptableOrUnknown(
-              data['insurance_date']!, _insuranceDateMeta));
+        ),
+      );
     }
     if (data.containsKey('updated_at')) {
-      context.handle(_updatedAtMeta,
-          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('version')) {
-      context.handle(_versionMeta,
-          version.isAcceptableOrUnknown(data['version']!, _versionMeta));
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
     }
     if (data.containsKey('deleted')) {
-      context.handle(_deletedMeta,
-          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
     }
     return context;
   }
@@ -144,24 +209,42 @@ class $VehiclesTable extends Vehicles with TableInfo<$VehiclesTable, Vehicle> {
   Vehicle map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Vehicle(
-      id: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      registration: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}registration'])!,
-      model: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}model']),
-      odometer: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}odometer']),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      registration: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}registration'],
+      )!,
+      model: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}model'],
+      ),
+      odometer: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}odometer'],
+      ),
       inspectionDate: attachedDatabase.typeMapping.read(
-          DriftSqlType.dateTime, data['${effectivePrefix}inspection_date']),
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}inspection_date'],
+      ),
       insuranceDate: attachedDatabase.typeMapping.read(
-          DriftSqlType.dateTime, data['${effectivePrefix}insurance_date']),
-      updatedAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
-      version: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}version'])!,
-      deleted: attachedDatabase.typeMapping
-          .read(DriftSqlType.bool, data['${effectivePrefix}deleted'])!,
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}insurance_date'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
     );
   }
 
@@ -181,16 +264,17 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
   final DateTime updatedAt;
   final int version;
   final bool deleted;
-  const Vehicle(
-      {required this.id,
-      required this.registration,
-      this.model,
-      this.odometer,
-      this.inspectionDate,
-      this.insuranceDate,
-      required this.updatedAt,
-      required this.version,
-      required this.deleted});
+  const Vehicle({
+    required this.id,
+    required this.registration,
+    this.model,
+    this.odometer,
+    this.inspectionDate,
+    this.insuranceDate,
+    required this.updatedAt,
+    required this.version,
+    required this.deleted,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -218,8 +302,9 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
     return VehiclesCompanion(
       id: Value(id),
       registration: Value(registration),
-      model:
-          model == null && nullToAbsent ? const Value.absent() : Value(model),
+      model: model == null && nullToAbsent
+          ? const Value.absent()
+          : Value(model),
       odometer: odometer == null && nullToAbsent
           ? const Value.absent()
           : Value(odometer),
@@ -235,8 +320,10 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
     );
   }
 
-  factory Vehicle.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory Vehicle.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Vehicle(
       id: serializer.fromJson<String>(json['id']),
@@ -266,29 +353,31 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
     };
   }
 
-  Vehicle copyWith(
-          {String? id,
-          String? registration,
-          Value<String?> model = const Value.absent(),
-          Value<int?> odometer = const Value.absent(),
-          Value<DateTime?> inspectionDate = const Value.absent(),
-          Value<DateTime?> insuranceDate = const Value.absent(),
-          DateTime? updatedAt,
-          int? version,
-          bool? deleted}) =>
-      Vehicle(
-        id: id ?? this.id,
-        registration: registration ?? this.registration,
-        model: model.present ? model.value : this.model,
-        odometer: odometer.present ? odometer.value : this.odometer,
-        inspectionDate:
-            inspectionDate.present ? inspectionDate.value : this.inspectionDate,
-        insuranceDate:
-            insuranceDate.present ? insuranceDate.value : this.insuranceDate,
-        updatedAt: updatedAt ?? this.updatedAt,
-        version: version ?? this.version,
-        deleted: deleted ?? this.deleted,
-      );
+  Vehicle copyWith({
+    String? id,
+    String? registration,
+    Value<String?> model = const Value.absent(),
+    Value<int?> odometer = const Value.absent(),
+    Value<DateTime?> inspectionDate = const Value.absent(),
+    Value<DateTime?> insuranceDate = const Value.absent(),
+    DateTime? updatedAt,
+    int? version,
+    bool? deleted,
+  }) => Vehicle(
+    id: id ?? this.id,
+    registration: registration ?? this.registration,
+    model: model.present ? model.value : this.model,
+    odometer: odometer.present ? odometer.value : this.odometer,
+    inspectionDate: inspectionDate.present
+        ? inspectionDate.value
+        : this.inspectionDate,
+    insuranceDate: insuranceDate.present
+        ? insuranceDate.value
+        : this.insuranceDate,
+    updatedAt: updatedAt ?? this.updatedAt,
+    version: version ?? this.version,
+    deleted: deleted ?? this.deleted,
+  );
   Vehicle copyWithCompanion(VehiclesCompanion data) {
     return Vehicle(
       id: data.id.present ? data.id.value : this.id,
@@ -326,8 +415,17 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
   }
 
   @override
-  int get hashCode => Object.hash(id, registration, model, odometer,
-      inspectionDate, insuranceDate, updatedAt, version, deleted);
+  int get hashCode => Object.hash(
+    id,
+    registration,
+    model,
+    odometer,
+    inspectionDate,
+    insuranceDate,
+    updatedAt,
+    version,
+    deleted,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -377,9 +475,9 @@ class VehiclesCompanion extends UpdateCompanion<Vehicle> {
     this.version = const Value.absent(),
     this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
-  })  : id = Value(id),
-        registration = Value(registration),
-        updatedAt = Value(updatedAt);
+  }) : id = Value(id),
+       registration = Value(registration),
+       updatedAt = Value(updatedAt);
   static Insertable<Vehicle> custom({
     Expression<String>? id,
     Expression<String>? registration,
@@ -406,17 +504,18 @@ class VehiclesCompanion extends UpdateCompanion<Vehicle> {
     });
   }
 
-  VehiclesCompanion copyWith(
-      {Value<String>? id,
-      Value<String>? registration,
-      Value<String?>? model,
-      Value<int?>? odometer,
-      Value<DateTime?>? inspectionDate,
-      Value<DateTime?>? insuranceDate,
-      Value<DateTime>? updatedAt,
-      Value<int>? version,
-      Value<bool>? deleted,
-      Value<int>? rowid}) {
+  VehiclesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? registration,
+    Value<String?>? model,
+    Value<int?>? odometer,
+    Value<DateTime?>? inspectionDate,
+    Value<DateTime?>? insuranceDate,
+    Value<DateTime>? updatedAt,
+    Value<int>? version,
+    Value<bool>? deleted,
+    Value<int>? rowid,
+  }) {
     return VehiclesCompanion(
       id: id ?? this.id,
       registration: registration ?? this.registration,
@@ -494,82 +593,121 @@ class $RemindersTable extends Reminders
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
-      'id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
   late final GeneratedColumn<String> title = GeneratedColumn<String>(
-      'title', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _notesMeta = const VerificationMeta('notes');
   @override
   late final GeneratedColumn<String> notes = GeneratedColumn<String>(
-      'notes', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _dueAtMeta = const VerificationMeta('dueAt');
   @override
   late final GeneratedColumn<DateTime> dueAt = GeneratedColumn<DateTime>(
-      'due_at', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _reminderTypeMeta =
-      const VerificationMeta('reminderType');
+    'due_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reminderTypeMeta = const VerificationMeta(
+    'reminderType',
+  );
   @override
   late final GeneratedColumn<String> reminderType = GeneratedColumn<String>(
-      'reminder_type', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: false,
-      defaultValue: const Constant('deadline'));
+    'reminder_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('deadline'),
+  );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
-      'status', aliasedName, false,
-      type: DriftSqlType.string,
-      requiredDuringInsert: false,
-      defaultValue: const Constant('open'));
-  static const VerificationMeta _updatedAtMeta =
-      const VerificationMeta('updatedAt');
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('open'),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
-      'updated_at', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _versionMeta =
-      const VerificationMeta('version');
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
   @override
   late final GeneratedColumn<int> version = GeneratedColumn<int>(
-      'version', aliasedName, false,
-      type: DriftSqlType.int,
-      requiredDuringInsert: false,
-      defaultValue: const Constant(1));
-  static const VerificationMeta _deletedMeta =
-      const VerificationMeta('deleted');
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
   @override
   late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
-      'deleted', aliasedName, false,
-      type: DriftSqlType.bool,
-      requiredDuringInsert: false,
-      defaultConstraints:
-          GeneratedColumn.constraintIsAlways('CHECK ("deleted" IN (0, 1))'),
-      defaultValue: const Constant(false));
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
-        id,
-        title,
-        notes,
-        dueAt,
-        reminderType,
-        status,
-        updatedAt,
-        version,
-        deleted
-      ];
+    id,
+    title,
+    notes,
+    dueAt,
+    reminderType,
+    status,
+    updatedAt,
+    version,
+    deleted,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'reminders';
   @override
-  VerificationContext validateIntegrity(Insertable<Reminder> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Reminder> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -579,43 +717,60 @@ class $RemindersTable extends Reminders
     }
     if (data.containsKey('title')) {
       context.handle(
-          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
     } else if (isInserting) {
       context.missing(_titleMeta);
     }
     if (data.containsKey('notes')) {
       context.handle(
-          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
     }
     if (data.containsKey('due_at')) {
       context.handle(
-          _dueAtMeta, dueAt.isAcceptableOrUnknown(data['due_at']!, _dueAtMeta));
+        _dueAtMeta,
+        dueAt.isAcceptableOrUnknown(data['due_at']!, _dueAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_dueAtMeta);
     }
     if (data.containsKey('reminder_type')) {
       context.handle(
+        _reminderTypeMeta,
+        reminderType.isAcceptableOrUnknown(
+          data['reminder_type']!,
           _reminderTypeMeta,
-          reminderType.isAcceptableOrUnknown(
-              data['reminder_type']!, _reminderTypeMeta));
+        ),
+      );
     }
     if (data.containsKey('status')) {
-      context.handle(_statusMeta,
-          status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
     }
     if (data.containsKey('updated_at')) {
-      context.handle(_updatedAtMeta,
-          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('version')) {
-      context.handle(_versionMeta,
-          version.isAcceptableOrUnknown(data['version']!, _versionMeta));
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
     }
     if (data.containsKey('deleted')) {
-      context.handle(_deletedMeta,
-          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
     }
     return context;
   }
@@ -626,24 +781,42 @@ class $RemindersTable extends Reminders
   Reminder map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Reminder(
-      id: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      title: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
-      notes: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}notes']),
-      dueAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}due_at'])!,
-      reminderType: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}reminder_type'])!,
-      status: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
-      updatedAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
-      version: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}version'])!,
-      deleted: attachedDatabase.typeMapping
-          .read(DriftSqlType.bool, data['${effectivePrefix}deleted'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      dueAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}due_at'],
+      )!,
+      reminderType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reminder_type'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
     );
   }
 
@@ -663,16 +836,17 @@ class Reminder extends DataClass implements Insertable<Reminder> {
   final DateTime updatedAt;
   final int version;
   final bool deleted;
-  const Reminder(
-      {required this.id,
-      required this.title,
-      this.notes,
-      required this.dueAt,
-      required this.reminderType,
-      required this.status,
-      required this.updatedAt,
-      required this.version,
-      required this.deleted});
+  const Reminder({
+    required this.id,
+    required this.title,
+    this.notes,
+    required this.dueAt,
+    required this.reminderType,
+    required this.status,
+    required this.updatedAt,
+    required this.version,
+    required this.deleted,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -694,8 +868,9 @@ class Reminder extends DataClass implements Insertable<Reminder> {
     return RemindersCompanion(
       id: Value(id),
       title: Value(title),
-      notes:
-          notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
       dueAt: Value(dueAt),
       reminderType: Value(reminderType),
       status: Value(status),
@@ -705,8 +880,10 @@ class Reminder extends DataClass implements Insertable<Reminder> {
     );
   }
 
-  factory Reminder.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory Reminder.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Reminder(
       id: serializer.fromJson<String>(json['id']),
@@ -736,27 +913,27 @@ class Reminder extends DataClass implements Insertable<Reminder> {
     };
   }
 
-  Reminder copyWith(
-          {String? id,
-          String? title,
-          Value<String?> notes = const Value.absent(),
-          DateTime? dueAt,
-          String? reminderType,
-          String? status,
-          DateTime? updatedAt,
-          int? version,
-          bool? deleted}) =>
-      Reminder(
-        id: id ?? this.id,
-        title: title ?? this.title,
-        notes: notes.present ? notes.value : this.notes,
-        dueAt: dueAt ?? this.dueAt,
-        reminderType: reminderType ?? this.reminderType,
-        status: status ?? this.status,
-        updatedAt: updatedAt ?? this.updatedAt,
-        version: version ?? this.version,
-        deleted: deleted ?? this.deleted,
-      );
+  Reminder copyWith({
+    String? id,
+    String? title,
+    Value<String?> notes = const Value.absent(),
+    DateTime? dueAt,
+    String? reminderType,
+    String? status,
+    DateTime? updatedAt,
+    int? version,
+    bool? deleted,
+  }) => Reminder(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    notes: notes.present ? notes.value : this.notes,
+    dueAt: dueAt ?? this.dueAt,
+    reminderType: reminderType ?? this.reminderType,
+    status: status ?? this.status,
+    updatedAt: updatedAt ?? this.updatedAt,
+    version: version ?? this.version,
+    deleted: deleted ?? this.deleted,
+  );
   Reminder copyWithCompanion(RemindersCompanion data) {
     return Reminder(
       id: data.id.present ? data.id.value : this.id,
@@ -790,8 +967,17 @@ class Reminder extends DataClass implements Insertable<Reminder> {
   }
 
   @override
-  int get hashCode => Object.hash(id, title, notes, dueAt, reminderType, status,
-      updatedAt, version, deleted);
+  int get hashCode => Object.hash(
+    id,
+    title,
+    notes,
+    dueAt,
+    reminderType,
+    status,
+    updatedAt,
+    version,
+    deleted,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -841,10 +1027,10 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
     this.version = const Value.absent(),
     this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
-  })  : id = Value(id),
-        title = Value(title),
-        dueAt = Value(dueAt),
-        updatedAt = Value(updatedAt);
+  }) : id = Value(id),
+       title = Value(title),
+       dueAt = Value(dueAt),
+       updatedAt = Value(updatedAt);
   static Insertable<Reminder> custom({
     Expression<String>? id,
     Expression<String>? title,
@@ -871,17 +1057,18 @@ class RemindersCompanion extends UpdateCompanion<Reminder> {
     });
   }
 
-  RemindersCompanion copyWith(
-      {Value<String>? id,
-      Value<String>? title,
-      Value<String?>? notes,
-      Value<DateTime>? dueAt,
-      Value<String>? reminderType,
-      Value<String>? status,
-      Value<DateTime>? updatedAt,
-      Value<int>? version,
-      Value<bool>? deleted,
-      Value<int>? rowid}) {
+  RemindersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? title,
+    Value<String?>? notes,
+    Value<DateTime>? dueAt,
+    Value<String>? reminderType,
+    Value<String>? status,
+    Value<DateTime>? updatedAt,
+    Value<int>? version,
+    Value<bool>? deleted,
+    Value<int>? rowid,
+  }) {
     return RemindersCompanion(
       id: id ?? this.id,
       title: title ?? this.title,
@@ -958,19 +1145,32 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
   static const VerificationMeta _keyMeta = const VerificationMeta('key');
   @override
   late final GeneratedColumn<String> key = GeneratedColumn<String>(
-      'key', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _valueMeta = const VerificationMeta('value');
   @override
   late final GeneratedColumn<String> value = GeneratedColumn<String>(
-      'value', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _updatedAtMeta =
-      const VerificationMeta('updatedAt');
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
-      'updated_at', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
   @override
   List<GeneratedColumn> get $columns => [key, value, updatedAt];
   @override
@@ -979,25 +1179,33 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
   String get actualTableName => $name;
   static const String $name = 'settings';
   @override
-  VerificationContext validateIntegrity(Insertable<Setting> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Setting> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('key')) {
       context.handle(
-          _keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
     if (data.containsKey('value')) {
       context.handle(
-          _valueMeta, value.isAcceptableOrUnknown(data['value']!, _valueMeta));
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
     } else if (isInserting) {
       context.missing(_valueMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(_updatedAtMeta,
-          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
@@ -1010,12 +1218,18 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
   Setting map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Setting(
-      key: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}key'])!,
-      value: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}value'])!,
-      updatedAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
     );
   }
 
@@ -1029,8 +1243,11 @@ class Setting extends DataClass implements Insertable<Setting> {
   final String key;
   final String value;
   final DateTime updatedAt;
-  const Setting(
-      {required this.key, required this.value, required this.updatedAt});
+  const Setting({
+    required this.key,
+    required this.value,
+    required this.updatedAt,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1048,8 +1265,10 @@ class Setting extends DataClass implements Insertable<Setting> {
     );
   }
 
-  factory Setting.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory Setting.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Setting(
       key: serializer.fromJson<String>(json['key']),
@@ -1118,9 +1337,9 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     required String value,
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
-  })  : key = Value(key),
-        value = Value(value),
-        updatedAt = Value(updatedAt);
+  }) : key = Value(key),
+       value = Value(value),
+       updatedAt = Value(updatedAt);
   static Insertable<Setting> custom({
     Expression<String>? key,
     Expression<String>? value,
@@ -1135,11 +1354,12 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     });
   }
 
-  SettingsCompanion copyWith(
-      {Value<String>? key,
-      Value<String>? value,
-      Value<DateTime>? updatedAt,
-      Value<int>? rowid}) {
+  SettingsCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
     return SettingsCompanion(
       key: key ?? this.key,
       value: value ?? this.value,
@@ -1183,103 +1403,160 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxData> {
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $OutboxTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _operationIdMeta =
-      const VerificationMeta('operationId');
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
   @override
   late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
-      'operation_id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _recordIdMeta =
-      const VerificationMeta('recordId');
+    'operation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
   @override
   late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
-      'record_id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _kindMeta = const VerificationMeta('kind');
   @override
   late final GeneratedColumn<String> kind = GeneratedColumn<String>(
-      'kind', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _payloadMeta =
-      const VerificationMeta('payload');
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
   @override
   late final GeneratedColumn<String> payload = GeneratedColumn<String>(
-      'payload', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _versionMeta =
-      const VerificationMeta('version');
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
   @override
   late final GeneratedColumn<int> version = GeneratedColumn<int>(
-      'version', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _createdAtMeta =
-      const VerificationMeta('createdAt');
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
-      'created_at', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _attemptsMeta =
-      const VerificationMeta('attempts');
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _attemptsMeta = const VerificationMeta(
+    'attempts',
+  );
   @override
   late final GeneratedColumn<int> attempts = GeneratedColumn<int>(
-      'attempts', aliasedName, false,
-      type: DriftSqlType.int,
-      requiredDuringInsert: false,
-      defaultValue: const Constant(0));
+    'attempts',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
-  List<GeneratedColumn> get $columns =>
-      [operationId, recordId, kind, payload, version, createdAt, attempts];
+  List<GeneratedColumn> get $columns => [
+    operationId,
+    recordId,
+    kind,
+    payload,
+    version,
+    createdAt,
+    attempts,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'outbox';
   @override
-  VerificationContext validateIntegrity(Insertable<OutboxData> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<OutboxData> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('operation_id')) {
       context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
           _operationIdMeta,
-          operationId.isAcceptableOrUnknown(
-              data['operation_id']!, _operationIdMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_operationIdMeta);
     }
     if (data.containsKey('record_id')) {
-      context.handle(_recordIdMeta,
-          recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta));
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_recordIdMeta);
     }
     if (data.containsKey('kind')) {
       context.handle(
-          _kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
     } else if (isInserting) {
       context.missing(_kindMeta);
     }
     if (data.containsKey('payload')) {
-      context.handle(_payloadMeta,
-          payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta));
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
     } else if (isInserting) {
       context.missing(_payloadMeta);
     }
     if (data.containsKey('version')) {
-      context.handle(_versionMeta,
-          version.isAcceptableOrUnknown(data['version']!, _versionMeta));
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
     } else if (isInserting) {
       context.missing(_versionMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta,
-          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('attempts')) {
-      context.handle(_attemptsMeta,
-          attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta));
+      context.handle(
+        _attemptsMeta,
+        attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta),
+      );
     }
     return context;
   }
@@ -1290,20 +1567,34 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxData> {
   OutboxData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OutboxData(
-      operationId: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}operation_id'])!,
-      recordId: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}record_id'])!,
-      kind: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
-      payload: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}payload'])!,
-      version: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}version'])!,
-      createdAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
-      attempts: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}attempts'])!,
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      attempts: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}attempts'],
+      )!,
     );
   }
 
@@ -1321,14 +1612,15 @@ class OutboxData extends DataClass implements Insertable<OutboxData> {
   final int version;
   final DateTime createdAt;
   final int attempts;
-  const OutboxData(
-      {required this.operationId,
-      required this.recordId,
-      required this.kind,
-      required this.payload,
-      required this.version,
-      required this.createdAt,
-      required this.attempts});
+  const OutboxData({
+    required this.operationId,
+    required this.recordId,
+    required this.kind,
+    required this.payload,
+    required this.version,
+    required this.createdAt,
+    required this.attempts,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1354,8 +1646,10 @@ class OutboxData extends DataClass implements Insertable<OutboxData> {
     );
   }
 
-  factory OutboxData.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory OutboxData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OutboxData(
       operationId: serializer.fromJson<String>(json['operationId']),
@@ -1381,27 +1675,28 @@ class OutboxData extends DataClass implements Insertable<OutboxData> {
     };
   }
 
-  OutboxData copyWith(
-          {String? operationId,
-          String? recordId,
-          String? kind,
-          String? payload,
-          int? version,
-          DateTime? createdAt,
-          int? attempts}) =>
-      OutboxData(
-        operationId: operationId ?? this.operationId,
-        recordId: recordId ?? this.recordId,
-        kind: kind ?? this.kind,
-        payload: payload ?? this.payload,
-        version: version ?? this.version,
-        createdAt: createdAt ?? this.createdAt,
-        attempts: attempts ?? this.attempts,
-      );
+  OutboxData copyWith({
+    String? operationId,
+    String? recordId,
+    String? kind,
+    String? payload,
+    int? version,
+    DateTime? createdAt,
+    int? attempts,
+  }) => OutboxData(
+    operationId: operationId ?? this.operationId,
+    recordId: recordId ?? this.recordId,
+    kind: kind ?? this.kind,
+    payload: payload ?? this.payload,
+    version: version ?? this.version,
+    createdAt: createdAt ?? this.createdAt,
+    attempts: attempts ?? this.attempts,
+  );
   OutboxData copyWithCompanion(OutboxCompanion data) {
     return OutboxData(
-      operationId:
-          data.operationId.present ? data.operationId.value : this.operationId,
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
       recordId: data.recordId.present ? data.recordId.value : this.recordId,
       kind: data.kind.present ? data.kind.value : this.kind,
       payload: data.payload.present ? data.payload.value : this.payload,
@@ -1427,7 +1722,14 @@ class OutboxData extends DataClass implements Insertable<OutboxData> {
 
   @override
   int get hashCode => Object.hash(
-      operationId, recordId, kind, payload, version, createdAt, attempts);
+    operationId,
+    recordId,
+    kind,
+    payload,
+    version,
+    createdAt,
+    attempts,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1469,12 +1771,12 @@ class OutboxCompanion extends UpdateCompanion<OutboxData> {
     required DateTime createdAt,
     this.attempts = const Value.absent(),
     this.rowid = const Value.absent(),
-  })  : operationId = Value(operationId),
-        recordId = Value(recordId),
-        kind = Value(kind),
-        payload = Value(payload),
-        version = Value(version),
-        createdAt = Value(createdAt);
+  }) : operationId = Value(operationId),
+       recordId = Value(recordId),
+       kind = Value(kind),
+       payload = Value(payload),
+       version = Value(version),
+       createdAt = Value(createdAt);
   static Insertable<OutboxData> custom({
     Expression<String>? operationId,
     Expression<String>? recordId,
@@ -1497,15 +1799,16 @@ class OutboxCompanion extends UpdateCompanion<OutboxData> {
     });
   }
 
-  OutboxCompanion copyWith(
-      {Value<String>? operationId,
-      Value<String>? recordId,
-      Value<String>? kind,
-      Value<String>? payload,
-      Value<int>? version,
-      Value<DateTime>? createdAt,
-      Value<int>? attempts,
-      Value<int>? rowid}) {
+  OutboxCompanion copyWith({
+    Value<String>? operationId,
+    Value<String>? recordId,
+    Value<String>? kind,
+    Value<String>? payload,
+    Value<int>? version,
+    Value<DateTime>? createdAt,
+    Value<int>? attempts,
+    Value<int>? rowid,
+  }) {
     return OutboxCompanion(
       operationId: operationId ?? this.operationId,
       recordId: recordId ?? this.recordId,
@@ -1573,43 +1876,74 @@ class $ConflictRecordsTable extends ConflictRecords
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
-      'id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _recordIdMeta =
-      const VerificationMeta('recordId');
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
   @override
   late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
-      'record_id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _localPayloadMeta =
-      const VerificationMeta('localPayload');
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localPayloadMeta = const VerificationMeta(
+    'localPayload',
+  );
   @override
   late final GeneratedColumn<String> localPayload = GeneratedColumn<String>(
-      'local_payload', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _serverPayloadMeta =
-      const VerificationMeta('serverPayload');
+    'local_payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _serverPayloadMeta = const VerificationMeta(
+    'serverPayload',
+  );
   @override
   late final GeneratedColumn<String> serverPayload = GeneratedColumn<String>(
-      'server_payload', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _createdAtMeta =
-      const VerificationMeta('createdAt');
+    'server_payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
-      'created_at', aliasedName, false,
-      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, recordId, localPayload, serverPayload, createdAt];
+  List<GeneratedColumn> get $columns => [
+    id,
+    recordId,
+    localPayload,
+    serverPayload,
+    createdAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'conflict_records';
   @override
-  VerificationContext validateIntegrity(Insertable<ConflictRecord> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<ConflictRecord> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -1618,30 +1952,40 @@ class $ConflictRecordsTable extends ConflictRecords
       context.missing(_idMeta);
     }
     if (data.containsKey('record_id')) {
-      context.handle(_recordIdMeta,
-          recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta));
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_recordIdMeta);
     }
     if (data.containsKey('local_payload')) {
       context.handle(
+        _localPayloadMeta,
+        localPayload.isAcceptableOrUnknown(
+          data['local_payload']!,
           _localPayloadMeta,
-          localPayload.isAcceptableOrUnknown(
-              data['local_payload']!, _localPayloadMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_localPayloadMeta);
     }
     if (data.containsKey('server_payload')) {
       context.handle(
+        _serverPayloadMeta,
+        serverPayload.isAcceptableOrUnknown(
+          data['server_payload']!,
           _serverPayloadMeta,
-          serverPayload.isAcceptableOrUnknown(
-              data['server_payload']!, _serverPayloadMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_serverPayloadMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta,
-          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
@@ -1654,16 +1998,26 @@ class $ConflictRecordsTable extends ConflictRecords
   ConflictRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return ConflictRecord(
-      id: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      recordId: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}record_id'])!,
-      localPayload: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}local_payload'])!,
-      serverPayload: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}server_payload'])!,
-      createdAt: attachedDatabase.typeMapping
-          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      localPayload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_payload'],
+      )!,
+      serverPayload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}server_payload'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
     );
   }
 
@@ -1679,12 +2033,13 @@ class ConflictRecord extends DataClass implements Insertable<ConflictRecord> {
   final String localPayload;
   final String serverPayload;
   final DateTime createdAt;
-  const ConflictRecord(
-      {required this.id,
-      required this.recordId,
-      required this.localPayload,
-      required this.serverPayload,
-      required this.createdAt});
+  const ConflictRecord({
+    required this.id,
+    required this.recordId,
+    required this.localPayload,
+    required this.serverPayload,
+    required this.createdAt,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1706,8 +2061,10 @@ class ConflictRecord extends DataClass implements Insertable<ConflictRecord> {
     );
   }
 
-  factory ConflictRecord.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory ConflictRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ConflictRecord(
       id: serializer.fromJson<String>(json['id']),
@@ -1729,19 +2086,19 @@ class ConflictRecord extends DataClass implements Insertable<ConflictRecord> {
     };
   }
 
-  ConflictRecord copyWith(
-          {String? id,
-          String? recordId,
-          String? localPayload,
-          String? serverPayload,
-          DateTime? createdAt}) =>
-      ConflictRecord(
-        id: id ?? this.id,
-        recordId: recordId ?? this.recordId,
-        localPayload: localPayload ?? this.localPayload,
-        serverPayload: serverPayload ?? this.serverPayload,
-        createdAt: createdAt ?? this.createdAt,
-      );
+  ConflictRecord copyWith({
+    String? id,
+    String? recordId,
+    String? localPayload,
+    String? serverPayload,
+    DateTime? createdAt,
+  }) => ConflictRecord(
+    id: id ?? this.id,
+    recordId: recordId ?? this.recordId,
+    localPayload: localPayload ?? this.localPayload,
+    serverPayload: serverPayload ?? this.serverPayload,
+    createdAt: createdAt ?? this.createdAt,
+  );
   ConflictRecord copyWithCompanion(ConflictRecordsCompanion data) {
     return ConflictRecord(
       id: data.id.present ? data.id.value : this.id,
@@ -1804,11 +2161,11 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecord> {
     required String serverPayload,
     required DateTime createdAt,
     this.rowid = const Value.absent(),
-  })  : id = Value(id),
-        recordId = Value(recordId),
-        localPayload = Value(localPayload),
-        serverPayload = Value(serverPayload),
-        createdAt = Value(createdAt);
+  }) : id = Value(id),
+       recordId = Value(recordId),
+       localPayload = Value(localPayload),
+       serverPayload = Value(serverPayload),
+       createdAt = Value(createdAt);
   static Insertable<ConflictRecord> custom({
     Expression<String>? id,
     Expression<String>? recordId,
@@ -1827,13 +2184,14 @@ class ConflictRecordsCompanion extends UpdateCompanion<ConflictRecord> {
     });
   }
 
-  ConflictRecordsCompanion copyWith(
-      {Value<String>? id,
-      Value<String>? recordId,
-      Value<String>? localPayload,
-      Value<String>? serverPayload,
-      Value<DateTime>? createdAt,
-      Value<int>? rowid}) {
+  ConflictRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? recordId,
+    Value<String>? localPayload,
+    Value<String>? serverPayload,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
     return ConflictRecordsCompanion(
       id: id ?? this.id,
       recordId: recordId ?? this.recordId,
@@ -1889,40 +2247,48 @@ abstract class _$NettDatabase extends GeneratedDatabase {
   late final $RemindersTable reminders = $RemindersTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
-  late final $ConflictRecordsTable conflictRecords =
-      $ConflictRecordsTable(this);
+  late final $ConflictRecordsTable conflictRecords = $ConflictRecordsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [vehicles, reminders, settings, outbox, conflictRecords];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    vehicles,
+    reminders,
+    settings,
+    outbox,
+    conflictRecords,
+  ];
 }
 
-typedef $$VehiclesTableCreateCompanionBuilder = VehiclesCompanion Function({
-  required String id,
-  required String registration,
-  Value<String?> model,
-  Value<int?> odometer,
-  Value<DateTime?> inspectionDate,
-  Value<DateTime?> insuranceDate,
-  required DateTime updatedAt,
-  Value<int> version,
-  Value<bool> deleted,
-  Value<int> rowid,
-});
-typedef $$VehiclesTableUpdateCompanionBuilder = VehiclesCompanion Function({
-  Value<String> id,
-  Value<String> registration,
-  Value<String?> model,
-  Value<int?> odometer,
-  Value<DateTime?> inspectionDate,
-  Value<DateTime?> insuranceDate,
-  Value<DateTime> updatedAt,
-  Value<int> version,
-  Value<bool> deleted,
-  Value<int> rowid,
-});
+typedef $$VehiclesTableCreateCompanionBuilder =
+    VehiclesCompanion Function({
+      required String id,
+      required String registration,
+      Value<String?> model,
+      Value<int?> odometer,
+      Value<DateTime?> inspectionDate,
+      Value<DateTime?> insuranceDate,
+      required DateTime updatedAt,
+      Value<int> version,
+      Value<bool> deleted,
+      Value<int> rowid,
+    });
+typedef $$VehiclesTableUpdateCompanionBuilder =
+    VehiclesCompanion Function({
+      Value<String> id,
+      Value<String> registration,
+      Value<String?> model,
+      Value<int?> odometer,
+      Value<DateTime?> inspectionDate,
+      Value<DateTime?> insuranceDate,
+      Value<DateTime> updatedAt,
+      Value<int> version,
+      Value<bool> deleted,
+      Value<int> rowid,
+    });
 
 class $$VehiclesTableFilterComposer
     extends Composer<_$NettDatabase, $VehiclesTable> {
@@ -1934,32 +2300,49 @@ class $$VehiclesTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<String> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnFilters(column));
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get registration => $composableBuilder(
-      column: $table.registration, builder: (column) => ColumnFilters(column));
+    column: $table.registration,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get model => $composableBuilder(
-      column: $table.model, builder: (column) => ColumnFilters(column));
+    column: $table.model,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get odometer => $composableBuilder(
-      column: $table.odometer, builder: (column) => ColumnFilters(column));
+    column: $table.odometer,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<DateTime> get inspectionDate => $composableBuilder(
-      column: $table.inspectionDate,
-      builder: (column) => ColumnFilters(column));
+    column: $table.inspectionDate,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<DateTime> get insuranceDate => $composableBuilder(
-      column: $table.insuranceDate, builder: (column) => ColumnFilters(column));
+    column: $table.insuranceDate,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get version => $composableBuilder(
-      column: $table.version, builder: (column) => ColumnFilters(column));
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<bool> get deleted => $composableBuilder(
-      column: $table.deleted, builder: (column) => ColumnFilters(column));
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$VehiclesTableOrderingComposer
@@ -1972,34 +2355,49 @@ class $$VehiclesTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<String> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnOrderings(column));
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get registration => $composableBuilder(
-      column: $table.registration,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.registration,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get model => $composableBuilder(
-      column: $table.model, builder: (column) => ColumnOrderings(column));
+    column: $table.model,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get odometer => $composableBuilder(
-      column: $table.odometer, builder: (column) => ColumnOrderings(column));
+    column: $table.odometer,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<DateTime> get inspectionDate => $composableBuilder(
-      column: $table.inspectionDate,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.inspectionDate,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<DateTime> get insuranceDate => $composableBuilder(
-      column: $table.insuranceDate,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.insuranceDate,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get version => $composableBuilder(
-      column: $table.version, builder: (column) => ColumnOrderings(column));
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<bool> get deleted => $composableBuilder(
-      column: $table.deleted, builder: (column) => ColumnOrderings(column));
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$VehiclesTableAnnotationComposer
@@ -2015,7 +2413,9 @@ class $$VehiclesTableAnnotationComposer
       $composableBuilder(column: $table.id, builder: (column) => column);
 
   GeneratedColumn<String> get registration => $composableBuilder(
-      column: $table.registration, builder: (column) => column);
+    column: $table.registration,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get model =>
       $composableBuilder(column: $table.model, builder: (column) => column);
@@ -2024,10 +2424,14 @@ class $$VehiclesTableAnnotationComposer
       $composableBuilder(column: $table.odometer, builder: (column) => column);
 
   GeneratedColumn<DateTime> get inspectionDate => $composableBuilder(
-      column: $table.inspectionDate, builder: (column) => column);
+    column: $table.inspectionDate,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get insuranceDate => $composableBuilder(
-      column: $table.insuranceDate, builder: (column) => column);
+    column: $table.insuranceDate,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
@@ -2039,20 +2443,24 @@ class $$VehiclesTableAnnotationComposer
       $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
-class $$VehiclesTableTableManager extends RootTableManager<
-    _$NettDatabase,
-    $VehiclesTable,
-    Vehicle,
-    $$VehiclesTableFilterComposer,
-    $$VehiclesTableOrderingComposer,
-    $$VehiclesTableAnnotationComposer,
-    $$VehiclesTableCreateCompanionBuilder,
-    $$VehiclesTableUpdateCompanionBuilder,
-    (Vehicle, BaseReferences<_$NettDatabase, $VehiclesTable, Vehicle>),
-    Vehicle,
-    PrefetchHooks Function()> {
+class $$VehiclesTableTableManager
+    extends
+        RootTableManager<
+          _$NettDatabase,
+          $VehiclesTable,
+          Vehicle,
+          $$VehiclesTableFilterComposer,
+          $$VehiclesTableOrderingComposer,
+          $$VehiclesTableAnnotationComposer,
+          $$VehiclesTableCreateCompanionBuilder,
+          $$VehiclesTableUpdateCompanionBuilder,
+          (Vehicle, BaseReferences<_$NettDatabase, $VehiclesTable, Vehicle>),
+          Vehicle,
+          PrefetchHooks Function()
+        > {
   $$VehiclesTableTableManager(_$NettDatabase db, $VehiclesTable table)
-      : super(TableManagerState(
+    : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -2061,101 +2469,111 @@ class $$VehiclesTableTableManager extends RootTableManager<
               $$VehiclesTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$VehiclesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<String> registration = const Value.absent(),
-            Value<String?> model = const Value.absent(),
-            Value<int?> odometer = const Value.absent(),
-            Value<DateTime?> inspectionDate = const Value.absent(),
-            Value<DateTime?> insuranceDate = const Value.absent(),
-            Value<DateTime> updatedAt = const Value.absent(),
-            Value<int> version = const Value.absent(),
-            Value<bool> deleted = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              VehiclesCompanion(
-            id: id,
-            registration: registration,
-            model: model,
-            odometer: odometer,
-            inspectionDate: inspectionDate,
-            insuranceDate: insuranceDate,
-            updatedAt: updatedAt,
-            version: version,
-            deleted: deleted,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required String id,
-            required String registration,
-            Value<String?> model = const Value.absent(),
-            Value<int?> odometer = const Value.absent(),
-            Value<DateTime?> inspectionDate = const Value.absent(),
-            Value<DateTime?> insuranceDate = const Value.absent(),
-            required DateTime updatedAt,
-            Value<int> version = const Value.absent(),
-            Value<bool> deleted = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              VehiclesCompanion.insert(
-            id: id,
-            registration: registration,
-            model: model,
-            odometer: odometer,
-            inspectionDate: inspectionDate,
-            insuranceDate: insuranceDate,
-            updatedAt: updatedAt,
-            version: version,
-            deleted: deleted,
-            rowid: rowid,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> registration = const Value.absent(),
+                Value<String?> model = const Value.absent(),
+                Value<int?> odometer = const Value.absent(),
+                Value<DateTime?> inspectionDate = const Value.absent(),
+                Value<DateTime?> insuranceDate = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VehiclesCompanion(
+                id: id,
+                registration: registration,
+                model: model,
+                odometer: odometer,
+                inspectionDate: inspectionDate,
+                insuranceDate: insuranceDate,
+                updatedAt: updatedAt,
+                version: version,
+                deleted: deleted,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String registration,
+                Value<String?> model = const Value.absent(),
+                Value<int?> odometer = const Value.absent(),
+                Value<DateTime?> inspectionDate = const Value.absent(),
+                Value<DateTime?> insuranceDate = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> version = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VehiclesCompanion.insert(
+                id: id,
+                registration: registration,
+                model: model,
+                odometer: odometer,
+                inspectionDate: inspectionDate,
+                insuranceDate: insuranceDate,
+                updatedAt: updatedAt,
+                version: version,
+                deleted: deleted,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (
-                    e.readTable<$VehiclesTable, Vehicle>(table),
-                    BaseReferences<_$NettDatabase, $VehiclesTable, Vehicle>(
-                        db, table, e)
-                  ))
+              .map(
+                (e) => (
+                  e.readTable<$VehiclesTable, Vehicle>(table),
+                  BaseReferences<_$NettDatabase, $VehiclesTable, Vehicle>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$VehiclesTableProcessedTableManager = ProcessedTableManager<
-    _$NettDatabase,
-    $VehiclesTable,
-    Vehicle,
-    $$VehiclesTableFilterComposer,
-    $$VehiclesTableOrderingComposer,
-    $$VehiclesTableAnnotationComposer,
-    $$VehiclesTableCreateCompanionBuilder,
-    $$VehiclesTableUpdateCompanionBuilder,
-    (Vehicle, BaseReferences<_$NettDatabase, $VehiclesTable, Vehicle>),
-    Vehicle,
-    PrefetchHooks Function()>;
-typedef $$RemindersTableCreateCompanionBuilder = RemindersCompanion Function({
-  required String id,
-  required String title,
-  Value<String?> notes,
-  required DateTime dueAt,
-  Value<String> reminderType,
-  Value<String> status,
-  required DateTime updatedAt,
-  Value<int> version,
-  Value<bool> deleted,
-  Value<int> rowid,
-});
-typedef $$RemindersTableUpdateCompanionBuilder = RemindersCompanion Function({
-  Value<String> id,
-  Value<String> title,
-  Value<String?> notes,
-  Value<DateTime> dueAt,
-  Value<String> reminderType,
-  Value<String> status,
-  Value<DateTime> updatedAt,
-  Value<int> version,
-  Value<bool> deleted,
-  Value<int> rowid,
-});
+typedef $$VehiclesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$NettDatabase,
+      $VehiclesTable,
+      Vehicle,
+      $$VehiclesTableFilterComposer,
+      $$VehiclesTableOrderingComposer,
+      $$VehiclesTableAnnotationComposer,
+      $$VehiclesTableCreateCompanionBuilder,
+      $$VehiclesTableUpdateCompanionBuilder,
+      (Vehicle, BaseReferences<_$NettDatabase, $VehiclesTable, Vehicle>),
+      Vehicle,
+      PrefetchHooks Function()
+    >;
+typedef $$RemindersTableCreateCompanionBuilder =
+    RemindersCompanion Function({
+      required String id,
+      required String title,
+      Value<String?> notes,
+      required DateTime dueAt,
+      Value<String> reminderType,
+      Value<String> status,
+      required DateTime updatedAt,
+      Value<int> version,
+      Value<bool> deleted,
+      Value<int> rowid,
+    });
+typedef $$RemindersTableUpdateCompanionBuilder =
+    RemindersCompanion Function({
+      Value<String> id,
+      Value<String> title,
+      Value<String?> notes,
+      Value<DateTime> dueAt,
+      Value<String> reminderType,
+      Value<String> status,
+      Value<DateTime> updatedAt,
+      Value<int> version,
+      Value<bool> deleted,
+      Value<int> rowid,
+    });
 
 class $$RemindersTableFilterComposer
     extends Composer<_$NettDatabase, $RemindersTable> {
@@ -2167,31 +2585,49 @@ class $$RemindersTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<String> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnFilters(column));
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get title => $composableBuilder(
-      column: $table.title, builder: (column) => ColumnFilters(column));
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get notes => $composableBuilder(
-      column: $table.notes, builder: (column) => ColumnFilters(column));
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<DateTime> get dueAt => $composableBuilder(
-      column: $table.dueAt, builder: (column) => ColumnFilters(column));
+    column: $table.dueAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get reminderType => $composableBuilder(
-      column: $table.reminderType, builder: (column) => ColumnFilters(column));
+    column: $table.reminderType,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get status => $composableBuilder(
-      column: $table.status, builder: (column) => ColumnFilters(column));
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get version => $composableBuilder(
-      column: $table.version, builder: (column) => ColumnFilters(column));
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<bool> get deleted => $composableBuilder(
-      column: $table.deleted, builder: (column) => ColumnFilters(column));
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$RemindersTableOrderingComposer
@@ -2204,32 +2640,49 @@ class $$RemindersTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<String> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnOrderings(column));
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get title => $composableBuilder(
-      column: $table.title, builder: (column) => ColumnOrderings(column));
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get notes => $composableBuilder(
-      column: $table.notes, builder: (column) => ColumnOrderings(column));
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<DateTime> get dueAt => $composableBuilder(
-      column: $table.dueAt, builder: (column) => ColumnOrderings(column));
+    column: $table.dueAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get reminderType => $composableBuilder(
-      column: $table.reminderType,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.reminderType,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get status => $composableBuilder(
-      column: $table.status, builder: (column) => ColumnOrderings(column));
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get version => $composableBuilder(
-      column: $table.version, builder: (column) => ColumnOrderings(column));
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<bool> get deleted => $composableBuilder(
-      column: $table.deleted, builder: (column) => ColumnOrderings(column));
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$RemindersTableAnnotationComposer
@@ -2254,7 +2707,9 @@ class $$RemindersTableAnnotationComposer
       $composableBuilder(column: $table.dueAt, builder: (column) => column);
 
   GeneratedColumn<String> get reminderType => $composableBuilder(
-      column: $table.reminderType, builder: (column) => column);
+    column: $table.reminderType,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
@@ -2269,20 +2724,24 @@ class $$RemindersTableAnnotationComposer
       $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
-class $$RemindersTableTableManager extends RootTableManager<
-    _$NettDatabase,
-    $RemindersTable,
-    Reminder,
-    $$RemindersTableFilterComposer,
-    $$RemindersTableOrderingComposer,
-    $$RemindersTableAnnotationComposer,
-    $$RemindersTableCreateCompanionBuilder,
-    $$RemindersTableUpdateCompanionBuilder,
-    (Reminder, BaseReferences<_$NettDatabase, $RemindersTable, Reminder>),
-    Reminder,
-    PrefetchHooks Function()> {
+class $$RemindersTableTableManager
+    extends
+        RootTableManager<
+          _$NettDatabase,
+          $RemindersTable,
+          Reminder,
+          $$RemindersTableFilterComposer,
+          $$RemindersTableOrderingComposer,
+          $$RemindersTableAnnotationComposer,
+          $$RemindersTableCreateCompanionBuilder,
+          $$RemindersTableUpdateCompanionBuilder,
+          (Reminder, BaseReferences<_$NettDatabase, $RemindersTable, Reminder>),
+          Reminder,
+          PrefetchHooks Function()
+        > {
   $$RemindersTableTableManager(_$NettDatabase db, $RemindersTable table)
-      : super(TableManagerState(
+    : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -2291,89 +2750,99 @@ class $$RemindersTableTableManager extends RootTableManager<
               $$RemindersTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$RemindersTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<String> title = const Value.absent(),
-            Value<String?> notes = const Value.absent(),
-            Value<DateTime> dueAt = const Value.absent(),
-            Value<String> reminderType = const Value.absent(),
-            Value<String> status = const Value.absent(),
-            Value<DateTime> updatedAt = const Value.absent(),
-            Value<int> version = const Value.absent(),
-            Value<bool> deleted = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              RemindersCompanion(
-            id: id,
-            title: title,
-            notes: notes,
-            dueAt: dueAt,
-            reminderType: reminderType,
-            status: status,
-            updatedAt: updatedAt,
-            version: version,
-            deleted: deleted,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required String id,
-            required String title,
-            Value<String?> notes = const Value.absent(),
-            required DateTime dueAt,
-            Value<String> reminderType = const Value.absent(),
-            Value<String> status = const Value.absent(),
-            required DateTime updatedAt,
-            Value<int> version = const Value.absent(),
-            Value<bool> deleted = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              RemindersCompanion.insert(
-            id: id,
-            title: title,
-            notes: notes,
-            dueAt: dueAt,
-            reminderType: reminderType,
-            status: status,
-            updatedAt: updatedAt,
-            version: version,
-            deleted: deleted,
-            rowid: rowid,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> dueAt = const Value.absent(),
+                Value<String> reminderType = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RemindersCompanion(
+                id: id,
+                title: title,
+                notes: notes,
+                dueAt: dueAt,
+                reminderType: reminderType,
+                status: status,
+                updatedAt: updatedAt,
+                version: version,
+                deleted: deleted,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String title,
+                Value<String?> notes = const Value.absent(),
+                required DateTime dueAt,
+                Value<String> reminderType = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> version = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RemindersCompanion.insert(
+                id: id,
+                title: title,
+                notes: notes,
+                dueAt: dueAt,
+                reminderType: reminderType,
+                status: status,
+                updatedAt: updatedAt,
+                version: version,
+                deleted: deleted,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (
-                    e.readTable<$RemindersTable, Reminder>(table),
-                    BaseReferences<_$NettDatabase, $RemindersTable, Reminder>(
-                        db, table, e)
-                  ))
+              .map(
+                (e) => (
+                  e.readTable<$RemindersTable, Reminder>(table),
+                  BaseReferences<_$NettDatabase, $RemindersTable, Reminder>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$RemindersTableProcessedTableManager = ProcessedTableManager<
-    _$NettDatabase,
-    $RemindersTable,
-    Reminder,
-    $$RemindersTableFilterComposer,
-    $$RemindersTableOrderingComposer,
-    $$RemindersTableAnnotationComposer,
-    $$RemindersTableCreateCompanionBuilder,
-    $$RemindersTableUpdateCompanionBuilder,
-    (Reminder, BaseReferences<_$NettDatabase, $RemindersTable, Reminder>),
-    Reminder,
-    PrefetchHooks Function()>;
-typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
-  required String key,
-  required String value,
-  required DateTime updatedAt,
-  Value<int> rowid,
-});
-typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
-  Value<String> key,
-  Value<String> value,
-  Value<DateTime> updatedAt,
-  Value<int> rowid,
-});
+typedef $$RemindersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$NettDatabase,
+      $RemindersTable,
+      Reminder,
+      $$RemindersTableFilterComposer,
+      $$RemindersTableOrderingComposer,
+      $$RemindersTableAnnotationComposer,
+      $$RemindersTableCreateCompanionBuilder,
+      $$RemindersTableUpdateCompanionBuilder,
+      (Reminder, BaseReferences<_$NettDatabase, $RemindersTable, Reminder>),
+      Reminder,
+      PrefetchHooks Function()
+    >;
+typedef $$SettingsTableCreateCompanionBuilder =
+    SettingsCompanion Function({
+      required String key,
+      required String value,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$SettingsTableUpdateCompanionBuilder =
+    SettingsCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
 
 class $$SettingsTableFilterComposer
     extends Composer<_$NettDatabase, $SettingsTable> {
@@ -2385,13 +2854,19 @@ class $$SettingsTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<String> get key => $composableBuilder(
-      column: $table.key, builder: (column) => ColumnFilters(column));
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get value => $composableBuilder(
-      column: $table.value, builder: (column) => ColumnFilters(column));
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$SettingsTableOrderingComposer
@@ -2404,13 +2879,19 @@ class $$SettingsTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<String> get key => $composableBuilder(
-      column: $table.key, builder: (column) => ColumnOrderings(column));
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get value => $composableBuilder(
-      column: $table.value, builder: (column) => ColumnOrderings(column));
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsTableAnnotationComposer
@@ -2432,20 +2913,24 @@ class $$SettingsTableAnnotationComposer
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
-class $$SettingsTableTableManager extends RootTableManager<
-    _$NettDatabase,
-    $SettingsTable,
-    Setting,
-    $$SettingsTableFilterComposer,
-    $$SettingsTableOrderingComposer,
-    $$SettingsTableAnnotationComposer,
-    $$SettingsTableCreateCompanionBuilder,
-    $$SettingsTableUpdateCompanionBuilder,
-    (Setting, BaseReferences<_$NettDatabase, $SettingsTable, Setting>),
-    Setting,
-    PrefetchHooks Function()> {
+class $$SettingsTableTableManager
+    extends
+        RootTableManager<
+          _$NettDatabase,
+          $SettingsTable,
+          Setting,
+          $$SettingsTableFilterComposer,
+          $$SettingsTableOrderingComposer,
+          $$SettingsTableAnnotationComposer,
+          $$SettingsTableCreateCompanionBuilder,
+          $$SettingsTableUpdateCompanionBuilder,
+          (Setting, BaseReferences<_$NettDatabase, $SettingsTable, Setting>),
+          Setting,
+          PrefetchHooks Function()
+        > {
   $$SettingsTableTableManager(_$NettDatabase db, $SettingsTable table)
-      : super(TableManagerState(
+    : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -2454,73 +2939,83 @@ class $$SettingsTableTableManager extends RootTableManager<
               $$SettingsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$SettingsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> key = const Value.absent(),
-            Value<String> value = const Value.absent(),
-            Value<DateTime> updatedAt = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              SettingsCompanion(
-            key: key,
-            value: value,
-            updatedAt: updatedAt,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required String key,
-            required String value,
-            required DateTime updatedAt,
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              SettingsCompanion.insert(
-            key: key,
-            value: value,
-            updatedAt: updatedAt,
-            rowid: rowid,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String> value = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SettingsCompanion(
+                key: key,
+                value: value,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SettingsCompanion.insert(
+                key: key,
+                value: value,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (
-                    e.readTable<$SettingsTable, Setting>(table),
-                    BaseReferences<_$NettDatabase, $SettingsTable, Setting>(
-                        db, table, e)
-                  ))
+              .map(
+                (e) => (
+                  e.readTable<$SettingsTable, Setting>(table),
+                  BaseReferences<_$NettDatabase, $SettingsTable, Setting>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$SettingsTableProcessedTableManager = ProcessedTableManager<
-    _$NettDatabase,
-    $SettingsTable,
-    Setting,
-    $$SettingsTableFilterComposer,
-    $$SettingsTableOrderingComposer,
-    $$SettingsTableAnnotationComposer,
-    $$SettingsTableCreateCompanionBuilder,
-    $$SettingsTableUpdateCompanionBuilder,
-    (Setting, BaseReferences<_$NettDatabase, $SettingsTable, Setting>),
-    Setting,
-    PrefetchHooks Function()>;
-typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
-  required String operationId,
-  required String recordId,
-  required String kind,
-  required String payload,
-  required int version,
-  required DateTime createdAt,
-  Value<int> attempts,
-  Value<int> rowid,
-});
-typedef $$OutboxTableUpdateCompanionBuilder = OutboxCompanion Function({
-  Value<String> operationId,
-  Value<String> recordId,
-  Value<String> kind,
-  Value<String> payload,
-  Value<int> version,
-  Value<DateTime> createdAt,
-  Value<int> attempts,
-  Value<int> rowid,
-});
+typedef $$SettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$NettDatabase,
+      $SettingsTable,
+      Setting,
+      $$SettingsTableFilterComposer,
+      $$SettingsTableOrderingComposer,
+      $$SettingsTableAnnotationComposer,
+      $$SettingsTableCreateCompanionBuilder,
+      $$SettingsTableUpdateCompanionBuilder,
+      (Setting, BaseReferences<_$NettDatabase, $SettingsTable, Setting>),
+      Setting,
+      PrefetchHooks Function()
+    >;
+typedef $$OutboxTableCreateCompanionBuilder =
+    OutboxCompanion Function({
+      required String operationId,
+      required String recordId,
+      required String kind,
+      required String payload,
+      required int version,
+      required DateTime createdAt,
+      Value<int> attempts,
+      Value<int> rowid,
+    });
+typedef $$OutboxTableUpdateCompanionBuilder =
+    OutboxCompanion Function({
+      Value<String> operationId,
+      Value<String> recordId,
+      Value<String> kind,
+      Value<String> payload,
+      Value<int> version,
+      Value<DateTime> createdAt,
+      Value<int> attempts,
+      Value<int> rowid,
+    });
 
 class $$OutboxTableFilterComposer
     extends Composer<_$NettDatabase, $OutboxTable> {
@@ -2532,25 +3027,39 @@ class $$OutboxTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<String> get operationId => $composableBuilder(
-      column: $table.operationId, builder: (column) => ColumnFilters(column));
+    column: $table.operationId,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get recordId => $composableBuilder(
-      column: $table.recordId, builder: (column) => ColumnFilters(column));
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get kind => $composableBuilder(
-      column: $table.kind, builder: (column) => ColumnFilters(column));
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get payload => $composableBuilder(
-      column: $table.payload, builder: (column) => ColumnFilters(column));
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get version => $composableBuilder(
-      column: $table.version, builder: (column) => ColumnFilters(column));
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
-      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get attempts => $composableBuilder(
-      column: $table.attempts, builder: (column) => ColumnFilters(column));
+    column: $table.attempts,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$OutboxTableOrderingComposer
@@ -2563,25 +3072,39 @@ class $$OutboxTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<String> get operationId => $composableBuilder(
-      column: $table.operationId, builder: (column) => ColumnOrderings(column));
+    column: $table.operationId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get recordId => $composableBuilder(
-      column: $table.recordId, builder: (column) => ColumnOrderings(column));
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get kind => $composableBuilder(
-      column: $table.kind, builder: (column) => ColumnOrderings(column));
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get payload => $composableBuilder(
-      column: $table.payload, builder: (column) => ColumnOrderings(column));
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get version => $composableBuilder(
-      column: $table.version, builder: (column) => ColumnOrderings(column));
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get attempts => $composableBuilder(
-      column: $table.attempts, builder: (column) => ColumnOrderings(column));
+    column: $table.attempts,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OutboxTableAnnotationComposer
@@ -2594,7 +3117,9 @@ class $$OutboxTableAnnotationComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   GeneratedColumn<String> get operationId => $composableBuilder(
-      column: $table.operationId, builder: (column) => column);
+    column: $table.operationId,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get recordId =>
       $composableBuilder(column: $table.recordId, builder: (column) => column);
@@ -2615,20 +3140,27 @@ class $$OutboxTableAnnotationComposer
       $composableBuilder(column: $table.attempts, builder: (column) => column);
 }
 
-class $$OutboxTableTableManager extends RootTableManager<
-    _$NettDatabase,
-    $OutboxTable,
-    OutboxData,
-    $$OutboxTableFilterComposer,
-    $$OutboxTableOrderingComposer,
-    $$OutboxTableAnnotationComposer,
-    $$OutboxTableCreateCompanionBuilder,
-    $$OutboxTableUpdateCompanionBuilder,
-    (OutboxData, BaseReferences<_$NettDatabase, $OutboxTable, OutboxData>),
-    OutboxData,
-    PrefetchHooks Function()> {
+class $$OutboxTableTableManager
+    extends
+        RootTableManager<
+          _$NettDatabase,
+          $OutboxTable,
+          OutboxData,
+          $$OutboxTableFilterComposer,
+          $$OutboxTableOrderingComposer,
+          $$OutboxTableAnnotationComposer,
+          $$OutboxTableCreateCompanionBuilder,
+          $$OutboxTableUpdateCompanionBuilder,
+          (
+            OutboxData,
+            BaseReferences<_$NettDatabase, $OutboxTable, OutboxData>,
+          ),
+          OutboxData,
+          PrefetchHooks Function()
+        > {
   $$OutboxTableTableManager(_$NettDatabase db, $OutboxTable table)
-      : super(TableManagerState(
+    : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -2637,87 +3169,95 @@ class $$OutboxTableTableManager extends RootTableManager<
               $$OutboxTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$OutboxTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> operationId = const Value.absent(),
-            Value<String> recordId = const Value.absent(),
-            Value<String> kind = const Value.absent(),
-            Value<String> payload = const Value.absent(),
-            Value<int> version = const Value.absent(),
-            Value<DateTime> createdAt = const Value.absent(),
-            Value<int> attempts = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              OutboxCompanion(
-            operationId: operationId,
-            recordId: recordId,
-            kind: kind,
-            payload: payload,
-            version: version,
-            createdAt: createdAt,
-            attempts: attempts,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required String operationId,
-            required String recordId,
-            required String kind,
-            required String payload,
-            required int version,
-            required DateTime createdAt,
-            Value<int> attempts = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              OutboxCompanion.insert(
-            operationId: operationId,
-            recordId: recordId,
-            kind: kind,
-            payload: payload,
-            version: version,
-            createdAt: createdAt,
-            attempts: attempts,
-            rowid: rowid,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<String> operationId = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> attempts = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => OutboxCompanion(
+                operationId: operationId,
+                recordId: recordId,
+                kind: kind,
+                payload: payload,
+                version: version,
+                createdAt: createdAt,
+                attempts: attempts,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String operationId,
+                required String recordId,
+                required String kind,
+                required String payload,
+                required int version,
+                required DateTime createdAt,
+                Value<int> attempts = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => OutboxCompanion.insert(
+                operationId: operationId,
+                recordId: recordId,
+                kind: kind,
+                payload: payload,
+                version: version,
+                createdAt: createdAt,
+                attempts: attempts,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (
-                    e.readTable<$OutboxTable, OutboxData>(table),
-                    BaseReferences<_$NettDatabase, $OutboxTable, OutboxData>(
-                        db, table, e)
-                  ))
+              .map(
+                (e) => (
+                  e.readTable<$OutboxTable, OutboxData>(table),
+                  BaseReferences<_$NettDatabase, $OutboxTable, OutboxData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$OutboxTableProcessedTableManager = ProcessedTableManager<
-    _$NettDatabase,
-    $OutboxTable,
-    OutboxData,
-    $$OutboxTableFilterComposer,
-    $$OutboxTableOrderingComposer,
-    $$OutboxTableAnnotationComposer,
-    $$OutboxTableCreateCompanionBuilder,
-    $$OutboxTableUpdateCompanionBuilder,
-    (OutboxData, BaseReferences<_$NettDatabase, $OutboxTable, OutboxData>),
-    OutboxData,
-    PrefetchHooks Function()>;
-typedef $$ConflictRecordsTableCreateCompanionBuilder = ConflictRecordsCompanion
-    Function({
-  required String id,
-  required String recordId,
-  required String localPayload,
-  required String serverPayload,
-  required DateTime createdAt,
-  Value<int> rowid,
-});
-typedef $$ConflictRecordsTableUpdateCompanionBuilder = ConflictRecordsCompanion
-    Function({
-  Value<String> id,
-  Value<String> recordId,
-  Value<String> localPayload,
-  Value<String> serverPayload,
-  Value<DateTime> createdAt,
-  Value<int> rowid,
-});
+typedef $$OutboxTableProcessedTableManager =
+    ProcessedTableManager<
+      _$NettDatabase,
+      $OutboxTable,
+      OutboxData,
+      $$OutboxTableFilterComposer,
+      $$OutboxTableOrderingComposer,
+      $$OutboxTableAnnotationComposer,
+      $$OutboxTableCreateCompanionBuilder,
+      $$OutboxTableUpdateCompanionBuilder,
+      (OutboxData, BaseReferences<_$NettDatabase, $OutboxTable, OutboxData>),
+      OutboxData,
+      PrefetchHooks Function()
+    >;
+typedef $$ConflictRecordsTableCreateCompanionBuilder =
+    ConflictRecordsCompanion Function({
+      required String id,
+      required String recordId,
+      required String localPayload,
+      required String serverPayload,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$ConflictRecordsTableUpdateCompanionBuilder =
+    ConflictRecordsCompanion Function({
+      Value<String> id,
+      Value<String> recordId,
+      Value<String> localPayload,
+      Value<String> serverPayload,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
 
 class $$ConflictRecordsTableFilterComposer
     extends Composer<_$NettDatabase, $ConflictRecordsTable> {
@@ -2729,19 +3269,29 @@ class $$ConflictRecordsTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<String> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnFilters(column));
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get recordId => $composableBuilder(
-      column: $table.recordId, builder: (column) => ColumnFilters(column));
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get localPayload => $composableBuilder(
-      column: $table.localPayload, builder: (column) => ColumnFilters(column));
+    column: $table.localPayload,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get serverPayload => $composableBuilder(
-      column: $table.serverPayload, builder: (column) => ColumnFilters(column));
+    column: $table.serverPayload,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
-      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$ConflictRecordsTableOrderingComposer
@@ -2754,21 +3304,29 @@ class $$ConflictRecordsTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<String> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnOrderings(column));
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get recordId => $composableBuilder(
-      column: $table.recordId, builder: (column) => ColumnOrderings(column));
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get localPayload => $composableBuilder(
-      column: $table.localPayload,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.localPayload,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get serverPayload => $composableBuilder(
-      column: $table.serverPayload,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.serverPayload,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ConflictRecordsTableAnnotationComposer
@@ -2787,33 +3345,46 @@ class $$ConflictRecordsTableAnnotationComposer
       $composableBuilder(column: $table.recordId, builder: (column) => column);
 
   GeneratedColumn<String> get localPayload => $composableBuilder(
-      column: $table.localPayload, builder: (column) => column);
+    column: $table.localPayload,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get serverPayload => $composableBuilder(
-      column: $table.serverPayload, builder: (column) => column);
+    column: $table.serverPayload,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 }
 
-class $$ConflictRecordsTableTableManager extends RootTableManager<
-    _$NettDatabase,
-    $ConflictRecordsTable,
-    ConflictRecord,
-    $$ConflictRecordsTableFilterComposer,
-    $$ConflictRecordsTableOrderingComposer,
-    $$ConflictRecordsTableAnnotationComposer,
-    $$ConflictRecordsTableCreateCompanionBuilder,
-    $$ConflictRecordsTableUpdateCompanionBuilder,
-    (
-      ConflictRecord,
-      BaseReferences<_$NettDatabase, $ConflictRecordsTable, ConflictRecord>
-    ),
-    ConflictRecord,
-    PrefetchHooks Function()> {
+class $$ConflictRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$NettDatabase,
+          $ConflictRecordsTable,
+          ConflictRecord,
+          $$ConflictRecordsTableFilterComposer,
+          $$ConflictRecordsTableOrderingComposer,
+          $$ConflictRecordsTableAnnotationComposer,
+          $$ConflictRecordsTableCreateCompanionBuilder,
+          $$ConflictRecordsTableUpdateCompanionBuilder,
+          (
+            ConflictRecord,
+            BaseReferences<
+              _$NettDatabase,
+              $ConflictRecordsTable,
+              ConflictRecord
+            >,
+          ),
+          ConflictRecord,
+          PrefetchHooks Function()
+        > {
   $$ConflictRecordsTableTableManager(
-      _$NettDatabase db, $ConflictRecordsTable table)
-      : super(TableManagerState(
+    _$NettDatabase db,
+    $ConflictRecordsTable table,
+  ) : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -2822,64 +3393,72 @@ class $$ConflictRecordsTableTableManager extends RootTableManager<
               $$ConflictRecordsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$ConflictRecordsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<String> recordId = const Value.absent(),
-            Value<String> localPayload = const Value.absent(),
-            Value<String> serverPayload = const Value.absent(),
-            Value<DateTime> createdAt = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              ConflictRecordsCompanion(
-            id: id,
-            recordId: recordId,
-            localPayload: localPayload,
-            serverPayload: serverPayload,
-            createdAt: createdAt,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required String id,
-            required String recordId,
-            required String localPayload,
-            required String serverPayload,
-            required DateTime createdAt,
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              ConflictRecordsCompanion.insert(
-            id: id,
-            recordId: recordId,
-            localPayload: localPayload,
-            serverPayload: serverPayload,
-            createdAt: createdAt,
-            rowid: rowid,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String> localPayload = const Value.absent(),
+                Value<String> serverPayload = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ConflictRecordsCompanion(
+                id: id,
+                recordId: recordId,
+                localPayload: localPayload,
+                serverPayload: serverPayload,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String recordId,
+                required String localPayload,
+                required String serverPayload,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ConflictRecordsCompanion.insert(
+                id: id,
+                recordId: recordId,
+                localPayload: localPayload,
+                serverPayload: serverPayload,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (
-                    e.readTable<$ConflictRecordsTable, ConflictRecord>(table),
-                    BaseReferences<_$NettDatabase, $ConflictRecordsTable,
-                        ConflictRecord>(db, table, e)
-                  ))
+              .map(
+                (e) => (
+                  e.readTable<$ConflictRecordsTable, ConflictRecord>(table),
+                  BaseReferences<
+                    _$NettDatabase,
+                    $ConflictRecordsTable,
+                    ConflictRecord
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$ConflictRecordsTableProcessedTableManager = ProcessedTableManager<
-    _$NettDatabase,
-    $ConflictRecordsTable,
-    ConflictRecord,
-    $$ConflictRecordsTableFilterComposer,
-    $$ConflictRecordsTableOrderingComposer,
-    $$ConflictRecordsTableAnnotationComposer,
-    $$ConflictRecordsTableCreateCompanionBuilder,
-    $$ConflictRecordsTableUpdateCompanionBuilder,
-    (
+typedef $$ConflictRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$NettDatabase,
+      $ConflictRecordsTable,
       ConflictRecord,
-      BaseReferences<_$NettDatabase, $ConflictRecordsTable, ConflictRecord>
-    ),
-    ConflictRecord,
-    PrefetchHooks Function()>;
+      $$ConflictRecordsTableFilterComposer,
+      $$ConflictRecordsTableOrderingComposer,
+      $$ConflictRecordsTableAnnotationComposer,
+      $$ConflictRecordsTableCreateCompanionBuilder,
+      $$ConflictRecordsTableUpdateCompanionBuilder,
+      (
+        ConflictRecord,
+        BaseReferences<_$NettDatabase, $ConflictRecordsTable, ConflictRecord>,
+      ),
+      ConflictRecord,
+      PrefetchHooks Function()
+    >;
 
 class $NettDatabaseManager {
   final _$NettDatabase _db;

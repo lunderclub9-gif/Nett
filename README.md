@@ -1,59 +1,47 @@
 # NETT
 
-NETT est l’outil interne de planification, documents, stock et chantiers pour une entreprise de sols résine/époxy. Cette tranche porte uniquement sur le cœur : rappels hors ligne, SQLite/Drift, notifications locales Android et synchronisation.
+Cette itération porte uniquement sur le packaging, la CI et la correction des notifications. Aucun module inventaire, contrat ou chantier n’a été ajouté.
 
-## État de cette tranche
+## CI et artefacts
 
-### Vérifié
+Deux workflows GitHub Actions sont disponibles :
 
-- Flutter 3.50.3 : `flutter pub get`, `flutter analyze` et `flutter test` réussissent.
-- Drift/SQLite contient véhicules, rappels, paramètres, outbox et conflits; l’interface lit les rappels depuis SQLite.
-- Création et édition d’un rappel ainsi que l’opération outbox sont atomiques dans une transaction.
-- L’interface affiche le dernier sync et le nombre d’opérations en attente.
-- Le client possède push/pull, UUID, curseur serveur et suppression idempotente de l’outbox après succès.
-- Android utilise `flutter_local_notifications`, demande les permissions nécessaires, planifie en mode inexact de secours et déclare les receivers de reboot.
+- `.github/workflows/android.yml` : Ubuntu, Java 17, Flutter stable, `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build apk --debug`, puis artefact obligatoire `nett-android-debug-apk`.
+- `.github/workflows/windows.yml` : Windows, Flutter stable, `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build windows`, `dart run msix:create --release`, puis artefact obligatoire `nett-windows-msix`.
 
-### Implémenté mais non vérifié
+Les jobs vérifient que l’artefact existe et n’est pas vide. Un fichier absent fait échouer le job et l’upload utilise `if-no-files-found: error`.
 
-Les notifications Android après fermeture, le reboot Android, la sync entre deux appareils et le choix utilisateur d’un conflit nécessitent des appareils/environnements réels. Aucun de ces scénarios n’est présenté comme passé.
+## Notifications
 
-### Bloqué / non implémenté
+La dépendance est `flutter_local_notifications: ^23.2.0`, avec `flutter_local_notifications_windows: 4.1.0` résolu automatiquement.
 
-- `flutter build apk --debug` n’a pas produit d’APK : Android SDK absent.
-- `flutter build windows` n’a pas produit de MSIX : la commande exige Windows; de plus la version résolue de `flutter_local_notifications` ne fournit pas de backend Windows. L’intégration native `ScheduledToastNotification` avec identité MSIX reste à faire sur un poste Windows.
-- Aucun écran inventaire, contrat ou chantier n’a été ajouté dans cette itération.
+- Android : `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED` et `SCHEDULE_EXACT_ALARM` sont déclarées. L’application demande les permissions, affiche leur état, indique le mode inexact si les alarmes exactes sont refusées, affiche une guidance d’optimisation batterie et montre le nombre d’alertes planifiées.
+- Android restaure les alarmes via `ScheduledNotificationBootReceiver` après `BOOT_COMPLETED`, mise à jour de l’application et variantes QuickBoot.
+- Windows : `FlutterLocalNotificationsWindows.zonedSchedule` est utilisé avec `WindowsInitializationSettings`, un AppUserModelId, un GUID d’activation et une configuration MSIX contenant `identity_name`, `publisher_display_name` et l’activation protocolaire.
+- Le bouton « Test notification » programme un rappel à deux minutes. Fermer l’application avant de vérifier le résultat.
 
-Les détails et sorties exactes sont dans [docs/SLICE_EVIDENCE.md](docs/SLICE_EVIDENCE.md) et la matrice globale dans [docs/TESTS.md](docs/TESTS.md).
+La survie d’un toast Windows après sortie de l’application et l’installation MSIX doivent encore être vérifiées sur un vrai poste Windows. Elles ne sont pas déclarées comme passées.
 
-## Commandes exactes
+## Preuves
+
+Voir [docs/DEVICE_EVIDENCE.md](docs/DEVICE_EVIDENCE.md) pour les commandes exactes, codes de sortie, artefacts attendus et résultats T01–T05.
+
+## Commandes locales
 
 ```bash
 cd app
 flutter pub get
 flutter analyze
 flutter test
+dart run build_runner build --delete-conflicting-outputs
 flutter build apk --debug
 flutter build windows
 ```
 
-Pour régénérer Drift :
+Le sandbox local a obtenu `EXIT=0` pour `pub get`, `analyze`, `test` et la génération Drift. `flutter build apk --debug` échoue ici faute d’Android SDK; `flutter build windows` échoue ici car l’hôte est Linux. La CI est l’environnement prévu pour produire les artefacts.
 
-```bash
-dart run build_runner build --delete-conflicting-outputs
-```
+## Reproduction opérateur
 
-## Serveur local
+Sur un téléphone réel : installer l’APK de CI, ouvrir l’application au moins une fois, accepter les permissions, appuyer sur « Test notification », fermer l’application et attendre deux minutes. Pour T04, programmer puis redémarrer le téléphone avant l’heure prévue.
 
-```bash
-cd server
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app:app --reload --port 8000
-```
-
-Le client Android utilise par défaut `http://10.0.2.2:8000`; pour un autre serveur, utiliser `--dart-define=NETT_API_URL=https://...`. Le serveur conserve SQLite pour les tests locaux et doit être configuré avec PostgreSQL/HTTPS en production.
-
-## Vérification du bouton de notification
-
-Sur Android, appuyer sur l’icône « Test notification », accepter les permissions si demandées, fermer l’application et attendre deux minutes. Le résultat exact dépend de l’autorisation d’alarmes; si l’alarme exacte n’est pas autorisée, NETT utilise le mode inexact et l’heure peut être décalée.
+Sur un PC Windows réel : installer le MSIX de CI, lancer l’application au moins une fois pour enregistrer l’identité MSIX, programmer le test, fermer l’application et vérifier le Scheduled Toast à l’heure prévue. Conserver des captures ou logs avec timestamps et reporter les résultats dans `docs/DEVICE_EVIDENCE.md`.
