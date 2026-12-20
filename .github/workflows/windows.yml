@@ -25,15 +25,33 @@ jobs:
       - run: flutter build windows --release
       - name: Package MSIX
         run: dart run msix:create --release
-      - name: Verify MSIX exists
+      - name: Export public test certificate
+        shell: pwsh
+        run: |
+          $pfx = Get-ChildItem -Path "$env:PUB_CACHE\hosted\pub.dev" -Filter test_certificate.pfx -Recurse | Select-Object -First 1
+          if ($null -eq $pfx) { throw 'Default msix test_certificate.pfx was not found' }
+          $certPath = Join-Path (Get-Location) 'nett-windows-test-certificate.cer'
+          $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($pfx.FullName, '1234')
+          Export-Certificate -Cert $cert -FilePath $certPath -Type CERT | Out-Null
+          Write-Host "Exported public certificate: $certPath ($((Get-Item $certPath).Length) bytes)"
+      - name: Verify MSIX and certificate exist
         shell: pwsh
         run: |
           $files = Get-ChildItem -Path . -Filter *.msix -Recurse | Where-Object { $_.Length -gt 0 }
           if ($files.Count -eq 0) { throw 'No non-empty MSIX artifact was produced' }
           $files | ForEach-Object { Write-Host "$($_.FullName) $($_.Length) bytes" }
+          $cert = Get-Item .\nett-windows-test-certificate.cer -ErrorAction SilentlyContinue
+          if ($null -eq $cert -or $cert.Length -eq 0) { throw 'No non-empty public certificate was exported' }
+          Write-Host "$($cert.FullName) $($cert.Length) bytes"
       - name: Upload MSIX artifact
         uses: actions/upload-artifact@v4
         with:
           name: nett-windows-msix
           path: app/**/*.msix
+          if-no-files-found: error
+      - name: Upload public certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: nett-windows-test-certificate
+          path: app/nett-windows-test-certificate.cer
           if-no-files-found: error

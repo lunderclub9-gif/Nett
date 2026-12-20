@@ -35,6 +35,6 @@ msix_config:
   capabilities: internetClient
   protocol_activation: nett
   execution_alias: nett
-  install_certificate: true
+  install_certificate: false
   sign_msix: true
   output_name: nett-windows
