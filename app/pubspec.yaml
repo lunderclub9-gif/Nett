@@ -32,7 +32,6 @@ msix_config:
   publisher_display_name: Lunder Club
   identity_name: lunderclub.nett
   msix_version: 1.0.0.0
-  app_installer: false
   capabilities: internetClient
   protocol_activation: nett
   execution_alias: nett
