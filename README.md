@@ -7,9 +7,11 @@ Cette itération porte uniquement sur le packaging, la CI et la correction des n
 Deux workflows GitHub Actions sont disponibles :
 
 - `.github/workflows/android.yml` : Ubuntu, Java 17, Flutter stable, `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build apk --debug`, puis artefact obligatoire `nett-android-debug-apk`.
-- `.github/workflows/windows.yml` : Windows, Flutter stable, `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build windows`, `dart run msix:create --release`, puis artefact obligatoire `nett-windows-msix`.
+- `.github/workflows/windows.yml` : Windows, Flutter stable, `flutter pub get`, `flutter analyze`, `flutter test`, `flutter build windows`, `dart run msix:create --release`, puis artefacts obligatoires `nett-windows-msix` et `nett-windows-test-certificate`.
 
 Les jobs vérifient que l’artefact existe et n’est pas vide. Un fichier absent fait échouer le job et l’upload utilise `if-no-files-found: error`.
+
+Runs réussis sur le commit `a1f3821dd42fd2171c38b9ddaa2bdd01b1e5a357` : [Android 50696164965](https://github.com/lunderclub9-gif/Nett/actions/runs/50696164965) et [Windows 50696164948](https://github.com/lunderclub9-gif/Nett/actions/runs/50696164948). Les tailles, SHA-256 et chemins locaux sont dans [docs/DEVICE_EVIDENCE.md](docs/DEVICE_EVIDENCE.md).
 
 ## Notifications
 
@@ -45,3 +47,12 @@ Le sandbox local a obtenu `EXIT=0` pour `pub get`, `analyze`, `test` et la gén�
 Sur un téléphone réel : installer l’APK de CI, ouvrir l’application au moins une fois, accepter les permissions, appuyer sur « Test notification », fermer l’application et attendre deux minutes. Pour T04, programmer puis redémarrer le téléphone avant l’heure prévue.
 
 Sur un PC Windows réel : installer le MSIX de CI, lancer l’application au moins une fois pour enregistrer l’identité MSIX, programmer le test, fermer l’application et vérifier le Scheduled Toast à l’heure prévue. Conserver des captures ou logs avec timestamps et reporter les résultats dans `docs/DEVICE_EVIDENCE.md`.
+
+Le MSIX est signé avec le certificat auto-signé de test par défaut de `msix`. Installer d’abord le certificat public fourni par l’artefact `nett-windows-test-certificate`, dans **Trusted People / Personnes de confiance**, puis le MSIX :
+
+```powershell
+Import-Certificate -FilePath .\nett-windows-test-certificate.cer -CertStoreLocation Cert:\CurrentUser\TrustedPeople
+Add-AppxPackage .\nett-windows.msix
+```
+
+L’installation réelle et la réception du toast restent à vérifier sur un PC Windows ; elles ne sont pas déclarées réussies par la CI seule.

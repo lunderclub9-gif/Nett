@@ -4,11 +4,11 @@ Les tests réels Android/Windows ne sont pas déclarés passés sans appareils e
 
 | ID | Résultat | Preuve / blocage |
 |---|---|---|
-| T01 | Non passé | Le client possède push/pull, curseur et versions; impossible de tester Android vers Windows sans Android SDK, Windows et deux instances. |
-| T02 | Non passé | La planification Android est codée mais aucune exécution hors ligne sur appareil réel n’a été observée. Windows est bloqué par l’absence de backend toast planifié. |
-| T03 | Partiel, automatisé localement | L’édition locale recalcule le rappel et annule l’ancien ID avant de planifier le nouveau; l’arrivée/non-arrivée réelle des notifications reste non vérifiée. |
-| T04 | Non passé | Permission/receiver de boot déclarés Android, mais aucun redémarrage d’appareil réel n’a été exécuté. |
-| T05 | Non passé | `flutter build windows` échoue sur Linux; MSIX et ScheduledToastNotification natifs restent à intégrer sur Windows. |
+| T01 | Non vérifié | Le packaging CI est réussi, mais la création Android et la synchronisation vers Windows exigent deux appareils réels et un serveur accessible. |
+| T02 | Non vérifié | La planification locale est présente, mais aucune exécution hors ligne ni notification réelle sur les deux appareils n’a été observée. |
+| T03 | Non vérifié sur appareil | L’édition locale annule l’ancien ID et programme le nouveau; l’arrivée réelle et l’absence de doublon restent à vérifier. |
+| T04 | Non vérifié | Permission/receiver de boot déclarés Android, mais aucun redémarrage d’appareil réel n’a été exécuté. |
+| T05 | Non vérifié | MSIX signé et certificat public produits en CI; installation Trusted People, fermeture de l’application et Scheduled Toast restent à vérifier sur Windows. |
 | T06 | Non vérifié | La liste d’échéances manquées après arrêt doit être testée sur Android. |
 | T07 | Réussi côté API | Mouvement de réception + réservation : physique 30, réservé 20, disponible 10. |
 | T08 | Partiel côté API | L’issue conserve les mouvements; libération atomique de réservation à compléter dans le workflow métier. |
